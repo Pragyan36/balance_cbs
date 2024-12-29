@@ -6,7 +6,7 @@ import 'package:collector_app/common/models/users.dart';
 import 'package:collector_app/common/shared_pref.dart';
 import 'package:collector_app/common/utils/snack_bar_utils.dart';
 import 'package:collector_app/feature/auth/resources/auth_api_provider.dart';
-import 'package:collector_app/views/login_Page.dart';
+import 'package:collector_app/feature/auth/ui/screens/login_screen.dart';
 import 'package:flutter/foundation.dart';
 
 class UserRepository {
@@ -39,12 +39,13 @@ class UserRepository {
       _user.value = null;
       await SharedPref.deleteAccessToken();
       await SharedPref.deleteUser();
-      if (isSessionExpired)
+      if (isSessionExpired) {
         SnackBarUtils.showErrorBar(
           context: NavigationService.context,
           message: "Session expired. Please re-login",
         );
-      NavigationService.pushUntil(target: const LoginPage());
+      }
+      NavigationService.pushUntil(target: const LoginScreen());
       return true;
     } on Exception catch (_) {
       print('custom exception is been obtained');
