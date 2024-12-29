@@ -1,3 +1,5 @@
+import 'package:collector_app/common/app/navigation_service.dart';
+import 'package:collector_app/common/widget/custom_text_field.dart';
 import 'package:collector_app/views/dashboard.dart';
 import 'package:collector_app/views/settingPage.dart';
 import 'package:flutter/material.dart';
@@ -28,13 +30,12 @@ class _LoginWidgetState extends State<LoginWidget> {
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings),
+            icon: const Icon(
+              Icons.settings,
+              color: Colors.white,
+            ),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const MySettingScreen()),
-              );
+              NavigationService.push(target: const MySettingScreen());
             },
           ),
         ],
@@ -80,26 +81,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                           const SizedBox(height: 10),
                           SizedBox(
                             width: double.infinity,
-                            child: TextField(
-                              decoration: InputDecoration(
-                                labelText: 'Staff ID',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                              ),
+                            child: CustomTextField(
+                              hintText: "Staff Id",
                             ),
                           ),
                           const SizedBox(height: 15),
                           SizedBox(
                             width: double.infinity,
-                            child: TextField(
+                            child: CustomTextField(
                               obscureText: true,
-                              decoration: InputDecoration(
-                                labelText: 'Password',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                              ),
+                              hintText: "Password",
                             ),
                           ),
                           const SizedBox(height: 5),

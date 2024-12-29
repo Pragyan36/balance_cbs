@@ -13,9 +13,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MultiRepositoryWrapper(
-      env: "",
+      env: "https://internal.balancecbs.com/api/collector",
       child: MultiBlocWrapper(
-        env: "",
+        env: "https://internal.balancecbs.com/api/collector",
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           home: MySplash(),
