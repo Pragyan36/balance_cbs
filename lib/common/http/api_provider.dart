@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:collector_app/http/custom_exception.dart';
-import 'package:collector_app/http/dio_client.dart';
+import 'package:collector_app/common/http/custom_exception.dart';
+import 'package:collector_app/common/http/dio_client.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart' as parse;

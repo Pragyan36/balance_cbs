@@ -3,14 +3,14 @@ import 'package:collector_app/views/settingPage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class MyScreen extends StatefulWidget {
-  const MyScreen({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
   @override
-  State<MyScreen> createState() => _MyScreenState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _MyScreenState extends State<MyScreen> {
+class _LoginPageState extends State<LoginPage> {
   bool _rememberMe = false;
 
   @override

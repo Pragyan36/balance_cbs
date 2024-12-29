@@ -1,0 +1,130 @@
+import 'package:collector_app/common/app/navigation_service.dart';
+import 'package:collector_app/common/http/api_provider.dart';
+import 'package:collector_app/common/http/custom_exception.dart';
+import 'package:collector_app/common/http/response.dart';
+import 'package:collector_app/common/models/users.dart';
+import 'package:collector_app/common/shared_pref.dart';
+import 'package:collector_app/common/utils/snack_bar_utils.dart';
+import 'package:collector_app/feature/auth/resources/auth_api_provider.dart';
+import 'package:collector_app/views/login_Page.dart';
+import 'package:flutter/foundation.dart';
+
+class UserRepository {
+  ApiProvider apiProvider;
+  late AuthApiProvider authApiProvider;
+
+  String _token = '';
+  final ValueNotifier<User?> _user = ValueNotifier(null);
+
+  UserRepository({
+    required this.apiProvider,
+  }) {
+    authApiProvider = AuthApiProvider(
+      apiProvider: apiProvider,
+      baseUrl: "",
+    );
+
+    print(authApiProvider);
+  }
+
+  Future initialState() async {
+    _token = await fetchToken();
+    _isLoggedIn.value = _token.isNotEmpty;
+  }
+
+  Future<bool> logout({bool isSessionExpired = false}) async {
+    try {
+      _token = '';
+      _isLoggedIn.value = false;
+      _user.value = null;
+      await SharedPref.deleteAccessToken();
+      await SharedPref.deleteUser();
+      if (isSessionExpired)
+        SnackBarUtils.showErrorBar(
+          context: NavigationService.context,
+          message: "Session expired. Please re-login",
+        );
+      NavigationService.pushUntil(target: const LoginPage());
+      return true;
+    } on Exception catch (_) {
+      print('custom exception is been obtained');
+    }
+    return false;
+  }
+
+  Future<bool> persistToken(String token) async {
+    try {
+      await SharedPref.setAccessToken(token);
+
+      _isLoggedIn.value = true;
+      return true;
+    } on Exception catch (_) {
+      print('custom exception is been obtained');
+    }
+    return false;
+  }
+
+  Future<String> fetchToken() async {
+    try {
+      final token = await SharedPref.getAccessToken();
+      if (token.isNotEmpty) {
+        _token = token;
+      }
+
+      print("Token------------------------------------------");
+      print(token);
+    } on Exception catch (_) {
+      print('custom exception is been obtained');
+    }
+    return token;
+  }
+
+  ValueNotifier<User?> get user => _user;
+
+  String get token => _token;
+
+  final ValueNotifier<bool> _isLoggedIn = ValueNotifier(false);
+
+  ValueNotifier<bool> get isLoggedIn => _isLoggedIn;
+
+  Future<DataResponse<bool>> loginUser({
+    required String username,
+    required String password,
+    required String deviceUUID,
+    String? otpCode,
+  }) async {
+    try {
+      final res = await authApiProvider.loginUser(
+        username: username,
+        password: password,
+        otpCode: otpCode,
+        deviceUUID: deviceUUID,
+      );
+
+      String accessToken = res['data']?['access_token'] ?? "";
+      String refreshToken = res['data']?['refresh_token'] ?? "";
+
+      if (accessToken.isNotEmpty && refreshToken.isNotEmpty) {
+        persistToken(accessToken);
+        _token = accessToken;
+
+        return DataResponse.success(true);
+      } else {
+        String error = res['data']['error'] ?? "";
+        String errorDescription = res['data']['error_description'] ?? "";
+        if (error.toLowerCase().contains("access_denied") &&
+            errorDescription.toLowerCase().contains("otp")) {
+          return DataResponse.success(true);
+        }
+        return DataResponse.error(errorDescription);
+      }
+    } on CustomException catch (e) {
+      if (e is SessionExpireErrorException) {
+        rethrow;
+      }
+      return DataResponse.error(e.message!, e.statusCode);
+    } catch (e) {
+      return DataResponse.error(e.toString());
+    }
+  }
+}
