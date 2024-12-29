@@ -112,7 +112,7 @@ class MySettingScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 15),
                         // In StatelessWidget, we can't manage checkbox state
-      
+
                         const SizedBox(height: 15),
                         Center(
                           child: SizedBox(
@@ -130,7 +130,7 @@ class MySettingScreen extends StatelessWidget {
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => const MyScreen(),
+                                      builder: (context) => const LoginPage(),
                                     ));
                               },
                               child: const Text('Save'),

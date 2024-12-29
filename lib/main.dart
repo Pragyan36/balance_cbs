@@ -35,7 +35,7 @@ class _MySplashState extends State<MySplash> {
     await Future.delayed(const Duration(seconds: 3), () {});
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const MyScreen()),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
