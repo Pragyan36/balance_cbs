@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:collector_app/common/http/api_provider.dart';
 import 'package:collector_app/common/utils/url_utils.dart';
 
@@ -28,39 +30,32 @@ class AuthApiProvider {
   Future<dynamic> loginUser({
     required String username,
     required String password,
-    required String deviceUUID,
-    String? otpCode,
+    required String clientAlias,
   }) async {
     final body = {
+      "client_alias": clientAlias,
+      "user_name": username,
       "password": password,
-      "grant_type": "password",
-      "deviceUniqueIdentifier": deviceUUID
     };
-    if (otpCode != null) {
-      body['otp'] = otpCode;
-    }
 
-    final uri = UrlUtils.getUri(url: "${baseUrl}oauth/token", params: body);
+    final uri =
+        UrlUtils.getUri(url: "$baseUrl/validatecollectorlogin", params: body);
     return await apiProvider.post(
       uri.toString(),
       {},
     );
   }
 
-  Future<dynamic> validateCoOperative({
+  Future<dynamic> pullData({
     required String username,
+    required String password,
   }) async {
-    // final _body = {
-    //   "mobileNumber": username,
-    // };
-
-    final uri =
-        "${baseUrl}ismart/getBanks?mobileNumber=$username&channelPartner=";
     return await apiProvider.post(
-      uri.toString(),
+      "$baseUrl/downloaddata",
       {},
       header: {
-        "token": "VCGFVBJHKUIY&*T^YBH NMKJLIYUHGVBH NMKJIGYUV B",
+        "Authorization":
+            "Basic ${base64Encode("$username:$password".codeUnits)}",
       },
     );
   }

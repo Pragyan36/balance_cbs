@@ -14,14 +14,16 @@ class UserRepository {
   late AuthApiProvider authApiProvider;
 
   String _token = '';
+  final String baseUrl;
   final ValueNotifier<User?> _user = ValueNotifier(null);
 
   UserRepository({
     required this.apiProvider,
+    required this.baseUrl,
   }) {
     authApiProvider = AuthApiProvider(
       apiProvider: apiProvider,
-      baseUrl: "",
+      baseUrl: baseUrl,
     );
 
     print(authApiProvider);
@@ -88,37 +90,58 @@ class UserRepository {
 
   ValueNotifier<bool> get isLoggedIn => _isLoggedIn;
 
-  Future<DataResponse<bool>> loginUser({
+  Future<DataResponse<User>> loginUser({
     required String username,
     required String password,
-    required String deviceUUID,
-    String? otpCode,
+    required String clientAlias,
   }) async {
     try {
       final res = await authApiProvider.loginUser(
         username: username,
         password: password,
-        otpCode: otpCode,
-        deviceUUID: deviceUUID,
+        clientAlias: clientAlias,
       );
 
-      String accessToken = res['data']?['access_token'] ?? "";
-      String refreshToken = res['data']?['refresh_token'] ?? "";
+      User user = User.fromJson(res['data']);
 
-      if (accessToken.isNotEmpty && refreshToken.isNotEmpty) {
-        persistToken(accessToken);
-        _token = accessToken;
+      return DataResponse.success(user);
+      // String accessToken = res['data']?['access_token'] ?? "";
+      // String refreshToken = res['data']?['refresh_token'] ?? "";
 
-        return DataResponse.success(true);
-      } else {
-        String error = res['data']['error'] ?? "";
-        String errorDescription = res['data']['error_description'] ?? "";
-        if (error.toLowerCase().contains("access_denied") &&
-            errorDescription.toLowerCase().contains("otp")) {
-          return DataResponse.success(true);
-        }
-        return DataResponse.error(errorDescription);
+      // if (accessToken.isNotEmpty && refreshToken.isNotEmpty) {
+      //   persistToken(accessToken);
+      //   _token = accessToken;
+
+      //   return DataResponse.success(true);
+      // } else {
+      //   String error = res['data']['error'] ?? "";
+      //   String errorDescription = res['data']['error_description'] ?? "";
+      //   if (error.toLowerCase().contains("access_denied") &&
+      //       errorDescription.toLowerCase().contains("otp")) {
+      //     return DataResponse.success(true);
+      //   }
+      //   return DataResponse.error(errorDescription);
+      // }
+    } on CustomException catch (e) {
+      if (e is SessionExpireErrorException) {
+        rethrow;
       }
+      return DataResponse.error(e.message!, e.statusCode);
+    } catch (e) {
+      return DataResponse.error(e.toString());
+    }
+  }
+
+  Future<DataResponse<User>> pullData() async {
+    try {
+      final res = await authApiProvider.pullData(
+        username: await SharedPref.getUsername(),
+        password: await SharedPref.getPassword(),
+      );
+
+      User user = User.fromJson(res['data']);
+
+      return DataResponse.success(user);
     } on CustomException catch (e) {
       if (e is SessionExpireErrorException) {
         rethrow;

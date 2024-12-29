@@ -21,6 +21,7 @@ class MultiRepositoryWrapper extends StatelessWidget {
         RepositoryProvider<UserRepository>(
           create: (context) => UserRepository(
             apiProvider: RepositoryProvider.of<ApiProvider>(context),
+            baseUrl: env,
           )..initialState(),
           lazy: true,
         ),

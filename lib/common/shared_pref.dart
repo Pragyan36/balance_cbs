@@ -5,6 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPref {
   static const _userKey = "AppUser";
+  static const userName = "user_name";
+  static const password = "password";
+  static const alias_key = "alias_key";
+  static const url_key = "url_key";
+
   static const _coOpValue = "CoOpValue";
   static const _firstTimeAppOpen = 'firstTimeAppOpen';
   static const _appAccessToken = 'appToken';
@@ -76,6 +81,50 @@ class SharedPref {
   static Future setAccessToken(String jwtToken) async {
     final instance = await SharedPreferences.getInstance();
     await instance.setString(_appAccessToken, jwtToken);
+  }
+
+  static Future setUsername(String username) async {
+    final instance = await SharedPreferences.getInstance();
+    await instance.setString(userName, username);
+  }
+
+  static Future<String> getUsername() async {
+    final instance = await SharedPreferences.getInstance();
+    final res = instance.getString(userName);
+    return res ?? "";
+  }
+
+  static Future<String> getPassword() async {
+    final instance = await SharedPreferences.getInstance();
+    final res = instance.getString(password);
+    return res ?? "";
+  }
+
+  static Future<String> getalias() async {
+    final instance = await SharedPreferences.getInstance();
+    final res = instance.getString(alias_key);
+    return res ?? "";
+  }
+
+  static Future<String> getUrl() async {
+    final instance = await SharedPreferences.getInstance();
+    final res = instance.getString(url_key);
+    return res ?? "";
+  }
+
+  static Future setPassword(String passWord) async {
+    final instance = await SharedPreferences.getInstance();
+    await instance.setString(password, passWord);
+  }
+
+  static Future setAlias(String alias) async {
+    final instance = await SharedPreferences.getInstance();
+    await instance.setString(alias_key, alias);
+  }
+
+  static Future setUrl(String url) async {
+    final instance = await SharedPreferences.getInstance();
+    await instance.setString(url_key, url);
   }
 
   static Future getRememberNumber() async {

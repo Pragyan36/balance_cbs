@@ -1,3 +1,4 @@
+import 'package:collector_app/common/app/navigation_service.dart';
 import 'package:collector_app/common/wrapper/multi_bloc_wrapper.dart';
 import 'package:collector_app/common/wrapper/multi_repo_wrapper.dart';
 import 'package:collector_app/feature/auth/ui/screens/login_screen.dart';
@@ -12,13 +13,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MultiRepositoryWrapper(
+    return MultiRepositoryWrapper(
       env: "https://internal.balancecbs.com/api/collector",
       child: MultiBlocWrapper(
         env: "https://internal.balancecbs.com/api/collector",
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: MySplash(),
+          navigatorKey: NavigationService.navigationKey,
+          home: const MySplash(),
         ),
       ),
     );

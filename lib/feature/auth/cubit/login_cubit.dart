@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:collector_app/common/bloc/data_state.dart';
 import 'package:collector_app/common/http/response.dart';
+import 'package:collector_app/common/models/users.dart';
 import 'package:collector_app/feature/auth/resources/user_repository.dart';
 
 class LoginCubit extends Cubit<CommonState> {
@@ -11,18 +12,16 @@ class LoginCubit extends Cubit<CommonState> {
   loginUser({
     required String username,
     required String password,
-    required String deviceUUID,
-    String? otpCode,
+    required String clientAlias,
   }) async {
     emit(CommonLoading());
     final res = await userRepository.loginUser(
       username: username,
       password: password,
-      deviceUUID: deviceUUID,
-      otpCode: otpCode,
+      clientAlias: clientAlias,
     );
     if (res.status == Status.Success && res.data != null) {
-      emit(CommonStateSuccess<bool>(data: res.data!));
+      emit(CommonStateSuccess<User>(data: res.data!));
     } else {
       emit(
         CommonError(

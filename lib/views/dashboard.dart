@@ -1,9 +1,10 @@
+import 'package:collector_app/feature/auth/cubit/pull_data_cubit.dart';
 import 'package:collector_app/views/Payment_Report_Screen.dart';
-import 'package:collector_app/views/PullDataScreen%20.dart';
 import 'package:collector_app/views/PushDataScreen.dart';
 import 'package:collector_app/views/ReceiptScreen.dart';
 import 'package:collector_app/views/payment_Screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class DashboardWidget extends StatefulWidget {
@@ -49,7 +50,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
           children: [
             // First row
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 buildIconButton('assets/icons/icon4.svg', 'Receipt', () {
                   Navigator.push(
@@ -70,7 +71,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
             const SizedBox(height: 30),
 
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 buildIconButton('assets/icons/icon2.svg', 'Receipt Report', () {
                   Navigator.push(
@@ -91,7 +92,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
             const SizedBox(height: 30),
 
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 buildIconButton('assets/icons/icon6.svg', 'Push Data', () {
                   Navigator.push(
@@ -101,11 +102,13 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                   );
                 }),
                 buildIconButton('assets/icons/icon3.svg', 'Pull Data', () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const PullDataScreen()),
-                  );
+                  context.read<PullDataCubit>().pullData();
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => const PullDataScreen(),
+                  //   ),
+                  // );
                 }),
               ],
             ),
