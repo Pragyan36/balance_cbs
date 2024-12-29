@@ -1,4 +1,6 @@
-import 'package:collector_app/views/login_page.dart';
+import 'package:collector_app/common/wrapper/multi_bloc_wrapper.dart';
+import 'package:collector_app/common/wrapper/multi_repo_wrapper.dart';
+import 'package:collector_app/feature/auth/ui/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,9 +12,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: MySplash(),
+    return const MultiRepositoryWrapper(
+      env: "",
+      child: MultiBlocWrapper(
+        env: "",
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: MySplash(),
+        ),
+      ),
     );
   }
 }
@@ -35,7 +43,7 @@ class _MySplashState extends State<MySplash> {
     await Future.delayed(const Duration(seconds: 3), () {});
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
     );
   }
 

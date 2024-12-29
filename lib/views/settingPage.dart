@@ -1,4 +1,4 @@
-import 'package:collector_app/views/login_page.dart';
+import 'package:collector_app/feature/auth/ui/screens/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -130,7 +130,7 @@ class MySettingScreen extends StatelessWidget {
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => const LoginPage(),
+                                      builder: (context) => const LoginScreen(),
                                     ));
                               },
                               child: const Text('Save'),
