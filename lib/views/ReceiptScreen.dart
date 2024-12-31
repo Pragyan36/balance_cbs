@@ -123,7 +123,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const QrScannerWidget(),
+                              builder: (context) => const QRScannerScreen(),
                             ),
                           );
                         },
