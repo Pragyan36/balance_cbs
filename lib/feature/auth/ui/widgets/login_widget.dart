@@ -164,11 +164,24 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     ),
                                   ),
                                   onPressed: () {
-                                    context.read<LoginCubit>().loginUser(
-                                          username: staffIdController.text,
-                                          password: passwordController.text,
-                                          clientAlias: "demo",
-                                        );
+                                    // Add condition to allow login only if checkbox is selected
+                                    if (_rememberMe) {
+                                      context.read<LoginCubit>().loginUser(
+                                            username: staffIdController.text,
+                                            password: passwordController.text,
+                                            clientAlias: "demo",
+                                          );
+                                    } else {
+                                      // Show a message to the user if checkbox is not selected
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                              'Please agree to the terms to proceed.'),
+                                          duration: Duration(seconds: 2),
+                                        ),
+                                      );
+                                    }
                                   },
                                   child: const Text('Login'),
                                 ),

@@ -49,16 +49,10 @@ class QRScannerScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15),
                     child: Row(
-                      children: [
-                        Container(
-                          height: 60,
-                          width: 60,
-                          color: Colors.white, // Placeholder for logo
-                        ),
-                      ],
+                      children: [],
                     ),
                   ),
                   const SizedBox(height: 30),
