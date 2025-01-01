@@ -11,22 +11,98 @@ class ReceiptScreen extends StatefulWidget {
 
 class _ReceiptScreenState extends State<ReceiptScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _horizontalController = ScrollController();
+  final ScrollController _verticalController = ScrollController();
 
   List<String> filteredSuggestions = [];
 
-  @override
-  void initState() {
-    super.initState();
-    // Initialize with all suggestions
-  }
+  final List<List<String>> tableData = [
+    ['AC TYPES', 'ACCOUNT', 'AMOUNT', 'REMARKS'],
+    ['General SAVING', '01GS0000000001', '10,000.00', '*****'],
+    ['REGULAR SAVING', '****', '***', '*****'],
+    ['BUSINESS LOAN', '*****', '*****', '*****'],
+    ['OTHER INCOMES', '*****', '*****', '*****'],
+    ['TOTAL', '*****', '*****', '*****'],
+    ['ADDITIONAL FUND', '', '', ''],
+  ];
 
-  void _filterSuggestions(String query) {
-    setState(() {});
+  Widget _buildTable() {
+    return Container(
+      height: 300,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.blue.withOpacity(0.2),
+            spreadRadius: 1,
+            blurRadius: 2,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      margin: const EdgeInsets.all(10),
+      child: Scrollbar(
+        controller: _verticalController,
+        thumbVisibility: true,
+        child: Scrollbar(
+          controller: _horizontalController,
+          thumbVisibility: true,
+          notificationPredicate: (notification) => notification.depth == 1,
+          child: SingleChildScrollView(
+            controller: _verticalController,
+            child: SingleChildScrollView(
+              controller: _horizontalController,
+              scrollDirection: Axis.horizontal,
+              child: DataTable(
+                headingRowColor: MaterialStateProperty.all(Colors.grey[200]),
+                border: TableBorder.all(
+                  color: Colors.grey[300]!,
+                  width: 1,
+                ),
+                columns: List.generate(
+                  4,
+                  (index) => DataColumn(
+                    label: Text(
+                      tableData[0][index],
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                rows: List.generate(
+                  6,
+                  (rowIndex) => DataRow(
+                    color: MaterialStateProperty.all(
+                      rowIndex.isEven
+                          ? const Color(0xFFD5EBEB)
+                          : const Color(0xFFFAFCFF),
+                    ),
+                    cells: List.generate(
+                      4,
+                      (colIndex) => DataCell(
+                        Text(
+                          tableData[rowIndex + 1][colIndex],
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _horizontalController.dispose();
+    _verticalController.dispose();
     super.dispose();
   }
 
@@ -87,7 +163,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                       controller: _searchController,
                       decoration: InputDecoration(
                         prefixIcon: Padding(
-                          padding: const EdgeInsets.only(left: 10, right: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
                           child: SvgPicture.asset(
                             'assets/icons/filter.svg',
                             height: 20,
@@ -95,7 +171,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                           ),
                         ),
                         suffixIcon: const Padding(
-                          padding: EdgeInsets.only(left: 10, right: 10),
+                          padding: EdgeInsets.symmetric(horizontal: 10),
                           child: Icon(
                             Icons.search,
                             color: Colors.black,
@@ -105,7 +181,9 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                         filled: true,
                         fillColor: Colors.white,
                         contentPadding: const EdgeInsets.symmetric(
-                            vertical: 2.0, horizontal: 3.0),
+                          vertical: 2.0,
+                          horizontal: 3.0,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(30.0),
                           borderSide: BorderSide.none,
@@ -131,7 +209,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                           'assets/icons/qr_scan.svg',
                           height: 58,
                           width: 58,
-                          fit: BoxFit.contain,
+                          fit: BoxFit.cover,
                         ),
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),
@@ -142,12 +220,93 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
               ),
             ),
           ),
+          const Padding(
+            padding: EdgeInsets.only(right: 30, left: 10, top: 6),
+            child: Row(
+              children: [
+                Text(
+                  "Name ",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    ":Ram Bahadur Shrestha",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(right: 30, left: 10, top: 1),
+            child: Row(
+              children: [
+                Text(
+                  "Address ",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    ":Kathmandu",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(right: 30, left: 10, top: 0.1),
+            child: Row(
+              children: [
+                Text(
+                  "Group Name ",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    ":Center",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Insert the table right after the "Group Name"
+          _buildTable(),
+          // Add the filtered suggestions list if necessary
           Expanded(
             child: ListView.builder(
               itemCount: filteredSuggestions.length,
               itemBuilder: (context, index) {
                 return ListTile(
-                  title: Text(filteredSuggestions[index]),
+                  title: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 1.0),
+                    child: Text(
+                      filteredSuggestions[index],
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        height: 1.2,
+                      ),
+                    ),
+                  ),
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
@@ -158,22 +317,6 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                   },
                 );
               },
-            ),
-          ),
-          const SizedBox(
-            height: 30,
-            width: double.infinity,
-            child: ColoredBox(
-              color: Color(0xFF1DB207),
-              child: Center(
-                child: Text(
-                  'Info Brain Solution Pvt. Ltd.',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
             ),
           ),
         ],

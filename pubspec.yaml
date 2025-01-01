@@ -8,7 +8,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.3.3 <4.0.0"
+  sdk: ">=2.17.0 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -25,12 +25,10 @@ dependencies:
   cupertino_icons: ^1.0.6
 
   # Add flutter_svg for SVG support
-  flutter_svg: "^2.0.9"
+  flutter_svg: ^2.0.9
   dio: ^5.7.0
   flutter_bloc: ^8.1.6
   mime: ^2.0.0
-  dependencies:
-  camera: ^0.10.0
   equatable: ^2.0.7
   shared_preferences: ^2.2.3
 
@@ -43,7 +41,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^3.0.0
+  flutter_lints: ^4.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,7 +59,6 @@ flutter:
     - assets/icons/balance.png
     - assets/icons/Splash.png
     - assets/icons/group.png
-    - assets/icons/appbar.png
     - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see

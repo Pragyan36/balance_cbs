@@ -169,13 +169,6 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           password: passwordController.text,
                                           clientAlias: "demo",
                                         );
-                                    // Navigator.push(
-                                    //   context,
-                                    //   MaterialPageRoute(
-                                    //     builder: (context) =>
-                                    //         const DashboardWidget(),
-                                    //   ),
-                                    // );
                                   },
                                   child: const Text('Login'),
                                 ),
