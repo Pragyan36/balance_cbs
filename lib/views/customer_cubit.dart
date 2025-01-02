@@ -1,7 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 
-
 // class Customer {
 //   final String accountType;
 //   final String accountNumber;
@@ -15,7 +14,6 @@
 //     required this.remarks,
 //   });
 // }
-
 
 // abstract class CommonState {}
 
@@ -34,7 +32,6 @@
 
 //   CommonStateError({this.message});
 // }
-
 
 // class CustomerCubit extends Cubit<CommonState> {
 //   CustomerCubit() : super(CommonStateInitial());
@@ -82,7 +79,6 @@
 //     }
 //   }
 // }
-
 
 // class ReceiptScreen extends StatefulWidget {
 //   const ReceiptScreen({super.key});
