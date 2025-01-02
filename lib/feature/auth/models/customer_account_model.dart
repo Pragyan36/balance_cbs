@@ -108,7 +108,7 @@ class CustomerAccountModel {
         accountTypeId: json["account_type_id"],
         accountTypeName: json["account_type_name"],
         fieldOfficerId: json["field_officer_id"],
-        fieldOfficerName: json["field_officer_name"],
+        fieldOfficerName: json["field_officer_name"] ?? "",
         acOpenDate: DateTime.parse(json["ac_open_date"]),
         returnTypeId: json["return_type_id"],
         returnType: json["return_type"],

@@ -56,6 +56,7 @@ class AuthApiProvider {
       header: {
         "Authorization":
             "Basic ${base64Encode("$username:$password".codeUnits)}",
+        "client_alias": "demo"
       },
     );
   }
