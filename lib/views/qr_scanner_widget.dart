@@ -52,7 +52,7 @@ class QRScannerScreen extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 15),
                     child: Row(
-                      children: [],
+                      children: [ ],
                     ),
                   ),
                   const SizedBox(height: 30),

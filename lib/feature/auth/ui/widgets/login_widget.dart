@@ -19,12 +19,7 @@ class LoginWidget extends StatefulWidget {
 
 class _LoginWidgetState extends State<LoginWidget> {
   bool _rememberMe = false;
-
-  @override
-  void initState() {
-    super.initState();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  }
+  bool _isLoading = false; // Add a loading state
 
   final TextEditingController staffIdController =
       TextEditingController(text: "BIMALALAMA3");
@@ -37,15 +32,27 @@ class _LoginWidgetState extends State<LoginWidget> {
       TextEditingController(text: "Admin@123");
 
   @override
+  void initState() {
+    super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<LoginCubit, CommonState>(
       listener: (context, state) {
         if (state is CommonStateSuccess<User>) {
+          setState(() => _isLoading = false);
           SharedPref.setUsername(staffIdController.text);
           SharedPref.setPassword(passwordController.text);
           SharedPref.setAlias(clientAliasController.text);
           SharedPref.setUrl(urlController.text);
           NavigationService.push(target: const DashboardWidget());
+        } else if (state is CommonStateError) {
+          setState(() => _isLoading = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message ?? 'Login failed')),
+          );
         }
       },
       child: Scaffold(
@@ -100,41 +107,28 @@ class _LoginWidgetState extends State<LoginWidget> {
                           ],
                         ),
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 10),
-                            SizedBox(
-                              width: double.infinity,
-                              child: CustomTextField(
-                                hintText: "URL",
-                                controller: urlController,
-                              ),
+                            CustomTextField(
+                              hintText: "URL",
+                              controller: urlController,
                             ),
                             const SizedBox(height: 15),
-                            SizedBox(
-                              width: double.infinity,
-                              child: CustomTextField(
-                                hintText: "Client Alias",
-                                controller: clientAliasController,
-                              ),
+                            CustomTextField(
+                              hintText: "Client Alias",
+                              controller: clientAliasController,
                             ),
                             const SizedBox(height: 15),
-                            SizedBox(
-                              width: double.infinity,
-                              child: CustomTextField(
-                                hintText: "Staff Id",
-                                controller: staffIdController,
-                              ),
+                            CustomTextField(
+                              hintText: "Staff Id",
+                              controller: staffIdController,
                             ),
                             const SizedBox(height: 15),
-                            SizedBox(
-                              width: double.infinity,
-                              child: CustomTextField(
-                                obscureText: true,
-                                hintText: "Password",
-                                controller: passwordController,
-                              ),
+                            CustomTextField(
+                              obscureText: true,
+                              hintText: "Password",
+                              controller: passwordController,
                             ),
                             const SizedBox(height: 5),
                             Row(
@@ -163,30 +157,42 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
                                   ),
-                                  onPressed: () {
-                                    
-                                    if (_rememberMe) {
-                                      context.read<LoginCubit>().loginUser(
-                                            username: staffIdController.text,
-                                            password: passwordController.text,
-                                            clientAlias: "demo",
-                                          );
-                                    } else {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                              'Please agree to the terms to proceed.'),
-                                          duration: Duration(seconds: 2),
-                                        ),
-                                      );
-                                    }
-                                  },
-                                  child: const Text('Login'),
+                                  onPressed: _isLoading
+                                      ? null
+                                      : () async {
+                                          if (_rememberMe) {
+                                            setState(() => _isLoading = true);
+                                            context
+                                                .read<LoginCubit>()
+                                                .loginUser(
+                                                  username:
+                                                      staffIdController.text,
+                                                  password:
+                                                      passwordController.text,
+                                                  clientAlias:
+                                                      clientAliasController
+                                                          .text,
+                                                );
+                                          } else {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              const SnackBar(
+                                                content: Text(
+                                                    'Please agree to the terms to proceed.'),
+                                                duration: Duration(seconds: 2),
+                                              ),
+                                            );
+                                          }
+                                        },
+                                  child: _isLoading
+                                      ? const CircularProgressIndicator(
+                                          color: Colors.white,
+                                          strokeWidth: 2,
+                                        )
+                                      : const Text('Login'),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 10),
                           ],
                         ),
                       ),
@@ -209,4 +215,11 @@ class _LoginWidgetState extends State<LoginWidget> {
       ),
     );
   }
+}
+
+class CommonStateError extends CommonState {
+  final String? message;
+  final dynamic error;
+
+  const CommonStateError({this.message, this.error});
 }
