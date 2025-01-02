@@ -1,4 +1,7 @@
+import 'package:collector_app/common/bloc/data_state.dart';
+import 'package:collector_app/feature/auth/cubit/pull_data_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PullDataScreen extends StatelessWidget {
   const PullDataScreen({super.key});
@@ -32,10 +35,16 @@ class PullDataScreen extends StatelessWidget {
         ),
       ),
       backgroundColor: const Color(0xFFE6F1FF),
-      body: const Column(
+      body: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          SizedBox(
+          BlocListener<PullDataCubit, CommonState>(
+            listener: (context, state) {
+              // TODO: implement listener
+            },
+            child: Container(),
+          ),
+          const SizedBox(
             height: 30,
             width: 392,
             child: ColoredBox(

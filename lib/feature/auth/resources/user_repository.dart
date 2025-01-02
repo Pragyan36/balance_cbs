@@ -5,6 +5,7 @@ import 'package:collector_app/common/http/response.dart';
 import 'package:collector_app/common/models/users.dart';
 import 'package:collector_app/common/shared_pref.dart';
 import 'package:collector_app/common/utils/snack_bar_utils.dart';
+import 'package:collector_app/feature/auth/models/customer_account_model.dart';
 import 'package:collector_app/feature/auth/resources/auth_api_provider.dart';
 import 'package:collector_app/feature/auth/ui/screens/login_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -132,22 +133,29 @@ class UserRepository {
     }
   }
 
-  Future<DataResponse<User>> pullData() async {
+  Future<DataResponse<List<CustomerAccountModel>>> pullData() async {
     try {
       final res = await authApiProvider.pullData(
         username: await SharedPref.getUsername(),
         password: await SharedPref.getPassword(),
       );
 
-      User user = User.fromJson(res['data']);
+      List<CustomerAccountModel> allCustomerAccount =
+          List.from(res['data']?['accounts'] ?? [])
+              .map((e) => CustomerAccountModel.fromJson(e))
+              .toList();
 
-      return DataResponse.success(user);
+      print("Parsed ${allCustomerAccount.length} accounts");
+
+      return DataResponse.success(allCustomerAccount);
     } on CustomException catch (e) {
+      print("Error here $e");
       if (e is SessionExpireErrorException) {
         rethrow;
       }
       return DataResponse.error(e.message!, e.statusCode);
     } catch (e) {
+      print("Error here $e");
       return DataResponse.error(e.toString());
     }
   }
