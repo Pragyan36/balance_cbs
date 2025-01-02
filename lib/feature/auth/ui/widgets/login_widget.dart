@@ -164,7 +164,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     ),
                                   ),
                                   onPressed: () {
-                                    // Add condition to allow login only if checkbox is selected
+                                    
                                     if (_rememberMe) {
                                       context.read<LoginCubit>().loginUser(
                                             username: staffIdController.text,
@@ -172,7 +172,6 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             clientAlias: "demo",
                                           );
                                     } else {
-                                      // Show a message to the user if checkbox is not selected
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         const SnackBar(

@@ -104,127 +104,203 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
-        child: AppBar(
-          elevation: 2,
-          backgroundColor: const Color(0xFFFFFFFF),
-          automaticallyImplyLeading: false,
-          titleSpacing: 0,
-          title: Stack(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(80),
+          child: AppBar(
+            elevation: 2,
+            backgroundColor: const Color(0xFFFFFFFF),
+            automaticallyImplyLeading: false,
+            titleSpacing: 0,
+            title: Stack(
+              children: [
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  padding: const EdgeInsets.symmetric(horizontal: 0),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Positioned(
+                        left: 9,
+                        top: 0,
+                        bottom: 0,
+                        child: IconButton(
+                          icon:
+                              const Icon(Icons.arrow_back, color: Colors.black),
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ),
+                      Center(
+                        child: Image.asset(
+                          'assets/icons/group.png',
+                          height: 70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            toolbarHeight: 130,
+          ),
+        ),
+        backgroundColor: const Color(0xFFE6F1FF),
+        body: SingleChildScrollView(
+          child: Column(
             children: [
-              Container(
-                width: MediaQuery.of(context).size.width,
-                padding: const EdgeInsets.symmetric(horizontal: 0),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Positioned(
-                      left: 9,
-                      top: 0,
-                      bottom: 0,
-                      child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.black),
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
+              Padding(
+                padding: const EdgeInsets.only(top: 30, left: 10, right: 10),
+                child: SizedBox(
+                  height: 40,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _searchController,
+                          decoration: InputDecoration(
+                            prefixIcon: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              child: GestureDetector(
+                                onTap: () {},
+                                child: SvgPicture.asset(
+                                  'assets/icons/filter.svg',
+                                  height: 15,
+                                  width: 15,
+                                ),
+                              ),
+                            ),
+                            suffixIcon: const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 10),
+                              child: Icon(
+                                Icons.search,
+                                color: Colors.black,
+                              ),
+                            ),
+                            hintText: 'Hinted search text',
+                            filled: true,
+                            fillColor: Colors.white,
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 2.0,
+                              horizontal: 3.0,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(30.0),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                    Center(
-                      child: Image.asset(
-                        'assets/icons/group.png',
-                        height: 70,
+                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 48,
+                        child: Tooltip(
+                          message: 'Scan QR Code',
+                          child: IconButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const QRScannerScreen(),
+                                ),
+                              );
+                            },
+                            icon: SvgPicture.asset(
+                              'assets/icons/qr_scan.svg',
+                              height: 58,
+                              width: 58,
+                              fit: BoxFit.cover,
+                            ),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ],
-          ),
-          toolbarHeight: 130,
-        ),
-      ),
-      backgroundColor: const Color(0xFFE6F1FF),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 30, left: 10, right: 10),
-              child: SizedBox(
-                height: 40,
+              const Padding(
+                padding: EdgeInsets.only(right: 40, left: 10, top: 6),
                 child: Row(
                   children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _searchController,
-                        decoration: InputDecoration(
-                          prefixIcon: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            child: SvgPicture.asset(
-                              'assets/icons/filter.svg',
-                              height: 20,
-                              width: 20,
-                            ),
-                          ),
-                          suffixIcon: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 10),
-                            child: Icon(
-                              Icons.search,
-                              color: Colors.black,
-                            ),
-                          ),
-                          hintText: 'Hinted search text',
-                          filled: true,
-                          fillColor: Colors.white,
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 2.0,
-                            horizontal: 3.0,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(30.0),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
+                    Text(
+                      "Name ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    SizedBox(
-                      width: 48,
-                      child: Tooltip(
-                        message: 'Scan QR Code',
-                        child: IconButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const QRScannerScreen(),
-                              ),
-                            );
-                          },
-                          icon: SvgPicture.asset(
-                            'assets/icons/qr_scan.svg',
-                            height: 58,
-                            width: 58,
-                            fit: BoxFit.cover,
-                          ),
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
+                    Expanded(
+                      child: Text(
+                        ":Ram Bahadur Shrestha",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(right: 30, left: 10, top: 6),
-              child: Row(
+              const Padding(
+                padding: EdgeInsets.only(right: 30, left: 10, top: 1),
+                child: Row(
+                  children: [
+                    Text(
+                      "Address ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        ":Kathmandu",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 30, left: 10, top: 0.1),
+                child: Row(
+                  children: [
+                    Text(
+                      "Group Name ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        ":Center",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _buildTable(), // First Table
+              const Row(
                 children: [
-                  Text(
-                    "Name ",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
+                  Padding(
+                    padding: EdgeInsets.only(right: 15, left: 10, top: 3),
+                    child: Text(
+                      "Name ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
                     ),
                   ),
                   Expanded(
@@ -238,84 +314,82 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                   ),
                 ],
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(right: 30, left: 10, top: 1),
-              child: Row(
-                children: [
-                  Text(
-                    "Address ",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      ":Kathmandu",
+
+              const Padding(
+                padding: EdgeInsets.only(right: 40, left: 10, top: 3),
+                child: Row(
+                  children: [
+                    Text(
+                      "Address ",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(right: 30, left: 10, top: 0.1),
-              child: Row(
-                children: [
-                  Text(
-                    "Group Name ",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
+                    Expanded(
+                      child: Text(
+                        ":Kathmandu",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      ":Center",
+                  ],
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 40, left: 10, top: 3),
+                child: Row(
+                  children: [
+                    Text(
+                      "Group Name ",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            _buildTable(), // First Table
-            _buildTable(), // Second Table
-            ListView.builder(
-              shrinkWrap: true,
-              itemCount: filteredSuggestions.length,
-              itemBuilder: (context, index) {
-                return ListTile(
-                  title: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 1.0),
-                    child: Text(
-                      filteredSuggestions[index],
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        height: 1.2,
+                    Expanded(
+                      child: Text(
+                        ":Center",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                       ),
                     ),
-                  ),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content:
-                            Text('Selected: ${filteredSuggestions[index]}'),
+                  ],
+                ),
+              ),
+              _buildTable(), // Second Table
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: filteredSuggestions.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    title: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 1.0),
+                      child: Text(
+                        filteredSuggestions[index],
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          height: 1.2,
+                        ),
                       ),
-                    );
-                  },
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
+                    ),
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content:
+                              Text('Selected: ${filteredSuggestions[index]}'),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ));
   }
 }
