@@ -1,89 +1,9 @@
+import 'package:collector_app/common/bloc/data_state.dart';
+import 'package:collector_app/feature/auth/cubit/pull_data_cubit.dart';
+import 'package:collector_app/feature/auth/models/customer_account_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// Define the Customer model
-class Customer {
-  final String accountType;
-  final String accountNumber;
-  final double amount;
-  final String remarks;
-
-  Customer({
-    required this.accountType,
-    required this.accountNumber,
-    required this.amount,
-    required this.remarks,
-  });
-}
-
-// Define the base state
-abstract class CommonState {}
-
-class CommonStateInitial extends CommonState {}
-
-class CommonStateLoading extends CommonState {}
-
-class CommonStateSuccess<T> extends CommonState {
-  final T data;
-
-  CommonStateSuccess({required this.data});
-}
-
-class CommonStateError extends CommonState {
-  final String? message;
-
-  CommonStateError({this.message});
-}
-
-// Define the CustomerCubit
-class CustomerCubit extends Cubit<CommonState> {
-  CustomerCubit() : super(CommonStateInitial());
-
-  Future<void> fetchCustomers() async {
-    emit(CommonStateLoading());
-    try {
-      // Simulated customer data
-      final List<Customer> customerList = [
-        Customer(
-            accountType: 'General SAVING',
-            accountNumber: '01GS0000000001',
-            amount: 10000.00,
-            remarks: '*****'),
-        Customer(
-            accountType: 'REGULAR SAVING',
-            accountNumber: '****',
-            amount: 0,
-            remarks: '*****'),
-        Customer(
-            accountType: 'BUSINESS LOAN',
-            accountNumber: '*****',
-            amount: 0,
-            remarks: '*****'),
-        Customer(
-            accountType: 'OTHER INCOMES',
-            accountNumber: '*****',
-            amount: 0,
-            remarks: '*****'),
-        Customer(
-            accountType: 'TOTAL',
-            accountNumber: '*****',
-            amount: 0,
-            remarks: '*****'),
-        Customer(
-            accountType: 'ADDITIONAL FUND',
-            accountNumber: '',
-            amount: 0,
-            remarks: ''),
-      ];
-
-      emit(CommonStateSuccess<List<Customer>>(data: customerList));
-    } catch (error) {
-      emit(CommonStateError(message: error.toString()));
-    }
-  }
-}
-
-// Define the ReceiptScreen widget
 class ReceiptScreen extends StatefulWidget {
   const ReceiptScreen({super.key});
 
@@ -95,29 +15,28 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _horizontalController = ScrollController();
   final ScrollController _verticalController = ScrollController();
-  List<Customer> customers = [];
+  List<CustomerAccountModel> customers = [];
 
   @override
   void initState() {
     super.initState();
-    context.read<CustomerCubit>().fetchCustomers();
   }
 
   Widget _buildTable() {
-    return BlocConsumer<CustomerCubit, CommonState>(
+    return BlocConsumer<PullDataCubit, CommonState>(
       listener: (context, state) {
-        if (state is CommonStateError) {
+        if (state is CommonError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(state.message ?? 'Error fetching data')),
           );
         }
       },
       builder: (context, state) {
-        if (state is CommonStateLoading) {
+        if (state is CommonLoading) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        if (state is CommonStateSuccess<List<Customer>>) {
+        if (state is CommonDataFetchSuccess<CustomerAccountModel>) {
           customers = state.data;
         }
 
@@ -145,7 +64,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                 controller: _horizontalController,
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
-                  headingRowColor: MaterialStateProperty.all(Colors.grey[200]),
+                  headingRowColor: WidgetStateProperty.all(Colors.grey[200]),
                   border: TableBorder.all(color: Colors.grey[300]!, width: 1),
                   columns: const [
                     DataColumn(label: Text('AC TYPES')),
@@ -155,16 +74,16 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                   ],
                   rows: customers
                       .map((customer) => DataRow(
-                            color: MaterialStateProperty.resolveWith((states) {
+                            color: WidgetStateProperty.resolveWith((states) {
                               return customers.indexOf(customer).isEven
                                   ? const Color(0xFFD5EBEB)
                                   : const Color(0xFFFAFCFF);
                             }),
                             cells: [
-                              DataCell(Text(customer.accountType)),
-                              DataCell(Text(customer.accountNumber)),
+                              DataCell(Text(customer.acName)),
+                              DataCell(Text(customer.acNo)),
                               DataCell(
-                                  Text(customer.amount.toStringAsFixed(2))),
+                                  Text(customer.balance.toStringAsFixed(2))),
                               DataCell(Text(customer.remarks)),
                             ],
                           ))
@@ -202,15 +121,4 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
       ),
     );
   }
-}
-
-void main() {
-  runApp(
-    BlocProvider(
-      create: (context) => CustomerCubit(),
-      child: const MaterialApp(
-        home: ReceiptScreen(),
-      ),
-    ),
-  );
 }

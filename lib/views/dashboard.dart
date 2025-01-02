@@ -103,6 +103,12 @@ class _DashboardWidgetState extends State<DashboardWidget> {
                 }),
                 buildIconButton('assets/icons/icon3.svg', 'Pull Data', () {
                   context.read<PullDataCubit>().pullData();
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const ReceiptScreen()),
+                  );
                   // Navigator.push(
                   //   context,
                   //   MaterialPageRoute(
