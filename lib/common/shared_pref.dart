@@ -20,10 +20,21 @@ class SharedPref {
   static const _biometricLogin = "biometricLogin";
   static const _deviceUUID = "deviceUUID";
   static const _downloadedFilesList = "downloadedFilesList";
+  static const _accountsList = "accountsList";
 
   static Future setFirstTimeAppOpen(bool status) async {
     final instance = await SharedPreferences.getInstance();
     await instance.setBool(_firstTimeAppOpen, status);
+  }
+
+  static Future setAccountsList(String accounts) async {
+    final instance = await SharedPreferences.getInstance();
+    await instance.setString(_accountsList, accounts);
+  }
+
+  static Future getAccountsList() async {
+    final instance = await SharedPreferences.getInstance();
+    return instance.getString(_accountsList);
   }
 
   static Future<bool> getFirstTimeAppOpen() async {

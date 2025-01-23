@@ -141,7 +141,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     });
                                   },
                                 ),
-                                const Text('Remember me'),
+                                const Text(' Agree Terms ans Conditions'),
                               ],
                             ),
                             const SizedBox(height: 15),

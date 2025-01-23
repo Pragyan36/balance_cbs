@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:collector_app/common/app/navigation_service.dart';
 import 'package:collector_app/common/http/api_provider.dart';
 import 'package:collector_app/common/http/custom_exception.dart';
@@ -145,14 +147,14 @@ class UserRepository {
               .map((e) => CustomerAccountModel.fromJson(e))
               .toList();
 
-      print("Parsed ${allCustomerAccount.length} accounts");
-
+      await SharedPref.setAccountsList(allCustomerAccount.map((e) => jsonEncode(e.toJson())).toString());
       return DataResponse.success(allCustomerAccount);
     } on CustomException catch (e) {
       print("Error here $e");
       if (e is SessionExpireErrorException) {
         rethrow;
       }
+ 
       return DataResponse.error(e.message!, e.statusCode);
     } catch (e) {
       print("Error here $e");

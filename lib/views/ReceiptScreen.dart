@@ -23,11 +23,14 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: Center(
-          child: Image.asset(
-            'assets/icons/group.png',
-            height: 40,
-            width: 40,
+        leading: Align(
+          alignment: Alignment.bottomCenter,
+          child: Center(
+            child: Image.asset(
+              'assets/icons/group.png',
+              height: 120,
+              width: 100,
+            ),
           ),
         ),
         backgroundColor: Colors.white,
@@ -74,7 +77,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                       },
                       child: SvgPicture.asset(
                         'assets/icons/qr_scan.svg',
-                        height: 40, // Bigger QR icon
+                        height: 40,
                         width: 40,
                       ),
                     ),
@@ -126,15 +129,15 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    "Name: Sample Name",
+                    "Name: Ram",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   const Text(
-                    "Address: Sample Address",
+                    "Address: Bhaktapur",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   const Text(
-                    "Group Name: Sample Group",
+                    "Group Name: ****** ",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   const SizedBox(height: 10),
